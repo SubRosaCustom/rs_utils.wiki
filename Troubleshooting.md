@@ -45,6 +45,6 @@ Also check the index. Item indexes stop at `255`, and vehicle indexes stop at `1
 
 ## ZIP extraction fails
 
-Check that the input is a complete ZIP byte string. Do not pass a file path to `extractZip`; read the file data first.
+Check that the input is a complete ZIP byte string. Do not pass a file path to `extractZip`. Read the file data first.
 
 The thrown error includes the miniz error text. Keep that text when you report the problem.

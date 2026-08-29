@@ -14,8 +14,8 @@ You need both modules to host a normal SRC server.
 The current native layout supports Sub Rosa `38e`. RosaServer reports this as:
 
 ```lua
-server.versionMajor == 38
-server.versionMinor == 4
+assert(server.versionMajor == 38)
+assert(server.versionMinor == 4)
 ```
 
 The main module refuses to load on another version. Do not bypass this check. Native offsets from the wrong game build can crash the server or corrupt game state.

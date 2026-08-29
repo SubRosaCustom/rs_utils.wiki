@@ -1,5 +1,11 @@
 # Lua API
 
+Use these pages for full examples:
+
+- [Native model and type API](Native-model-and-type-API)
+- [UDP API](UDP-API)
+- [ZIP API](ZIP-API)
+
 ## Load the modules
 
 ```lua
@@ -55,7 +61,7 @@ local endpoint = native.currentPacketEndpoint()
 The result has this shape:
 
 ```lua
-{
+local result = {
 	packets = {
 		{
 			address = "127.0.0.1",
@@ -85,3 +91,20 @@ print(files["assets/test.txt"])
 `createZip` accepts a table that maps archive paths to byte strings. `extractZip` returns the same shape and skips directory entries.
 
 Do not extract an untrusted archive directly to disk. Check each returned path before you write a file.
+
+## Function list
+
+| Function | Use |
+| --- | --- |
+| `loadITM()` | Load an ITM definition into an item type slot. |
+| `loadIT3()` | Load an IT3 definition into an item type slot. |
+| `loadSBV()` | Load an SBV model into a vehicle type slot. |
+| `clearCustomVehicleTypeSlots()` | Clear vehicle type slots `17` through `127`. |
+| `setupVehicleTypeNew()` | Run the native vehicle type setup function. |
+| `setupObjectTypeWeight()` | Run native object weight setup. |
+| `randomToken()` | Create a 32-character hexadecimal token. |
+| `sendPacket()` | Send one SRC UDP datagram. |
+| `drainSrcPackets()` | Drain pending SRC UDP datagrams. |
+| `currentPacketEndpoint()` | Read the sender of the current game packet. |
+| `miniz.createZip()` | Create a ZIP byte string from a Lua table. |
+| `miniz.extractZip()` | Extract a ZIP byte string into a Lua table. |
