@@ -2,6 +2,9 @@
 
 ## Requirements
 
+These repositories and their wikis are private at the checked baseline. Sign in with an account that has repository access to view source, wiki pages, or release downloads. A signed-out browser can show 404 even when the link is correct.
+
+
 - Linux x86-64.
 - A working Sub Rosa `38e` dedicated server.
 - RosaServer.
