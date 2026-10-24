@@ -11,17 +11,17 @@ The module also sets `srcIntegrationNative` to the same table.
 ## Load an ITM
 
 ```lua
-native.loadITM(46, "subrosacustom/assets/data/model/custom_item.itm")
+native.loadITM(46, "subrosacustom/assets/plugins/shop/data/model/custom_item.itm")
 ```
 
-The first argument is an item type index from `0` through `255`. The second argument is a server file path.
+The first argument is an item type index from `0` through `255`. The second argument is a server file path. The native helper does not strip ownership prefixes or synchronize this file. The example uses a scoped client asset source; higher-level integration setters have a different server/client path contract, described in their [item guide](https://github.com/SubRosaCustom/rs_integration/wiki/Custom-item-types).
 
 The item type must exist before you load its model data. Normal SRC plugins should use `src.setItemTypeITM`, which checks the path and sends the result to clients.
 
 ## Load an IT3
 
 ```lua
-native.loadIT3(46, "subrosacustom/assets/data/model/custom_item.it3")
+native.loadIT3(46, "subrosacustom/assets/plugins/shop/data/model/custom_item.it3")
 ```
 
 The arguments follow the same rules as `loadITM`.
@@ -111,3 +111,11 @@ assert(server.versionMinor == 4)
 ```
 
 The module checks this itself before it reads native memory. Do not bypass the check.
+
+## Native loader validation boundary
+
+`loadITM` and `loadIT3` check the item index and that the path is nonempty; `loadSBV` checks the vehicle index and nonempty name. They then call native game functions. They do not check filesystem existence, parse file contents in advance, or return a success result. A completed Lua call alone does not prove usable geometry loaded.
+
+Native functions can mutate game memory. Keep a matching server binary and validated files, and verify the loaded type in the supported runtime. Higher-level integration helpers add checks, but their successful server lookup still does not prove that the client manifest contains the same resource.
+
+The numerical version guard does not identify a binary by hash. See [Versions and compatibility](Versions-and-compatibility).

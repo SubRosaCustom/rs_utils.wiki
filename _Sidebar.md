@@ -10,6 +10,8 @@
 - [Limits and behavior](Limits-and-behavior)
 - [Troubleshooting](Troubleshooting)
 
+- [Versions and compatibility](Versions-and-compatibility)
+
 ## SRC
 
 - [Sub Rosa: Custom](https://github.com/SubRosaCustom)

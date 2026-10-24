@@ -43,3 +43,5 @@ The maximum payload is 1200 bytes. This limit keeps one SRC packet within the ex
 ## ZIP data
 
 `miniz.createZip` and `miniz.extractZip` keep the full archive and file data in memory. Do not use them for files that are too large for the server's available memory.
+
+The version guard checks reported numbers, not binary identity. Native loaders do not validate file contents or report load success; see [Native model and type API](Native-model-and-type-API). Integration intentionally uses item slots only through 254, while this lower-level helper permits 255.

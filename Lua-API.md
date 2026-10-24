@@ -108,3 +108,5 @@ Do not extract an untrusted archive directly to disk. Check each returned path b
 | `currentPacketEndpoint()` | Read the sender of the current game packet. |
 | `miniz.createZip()` | Create a ZIP byte string from a Lua table. |
 | `miniz.extractZip()` | Extract a ZIP byte string into a Lua table. |
+
+Native model loaders validate index/nonempty arguments before entering game code; they do not validate file contents or return proof of a successful load. See [Native model and type API](Native-model-and-type-API).

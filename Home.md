@@ -36,3 +36,5 @@ Developers can also read:
 `rs_utils` does not start the SRC network runtime by itself. It gives Lua the native functions. [`rs_integration`](https://github.com/SubRosaCustom/rs_integration) uses those functions for synchronization, custom types, and event transport.
 
 Loading these shared libraries without `rs_integration` does not make a server SRC-compatible.
+
+See [Versions and compatibility](Versions-and-compatibility) for the checked source revision and deployment limits.

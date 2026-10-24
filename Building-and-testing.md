@@ -31,7 +31,7 @@ make -C deps/moonjit/src XCFLAGS+="-DLUAJIT_ENABLE_LUA52COMPAT -DLUAJIT_ENABLE_G
 Then build `rs_utils`:
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
@@ -66,3 +66,11 @@ librosaserver_src_integration.so
 libminiz.so
 libluajit.so
 ```
+
+## Linux prerequisites and configuration checks
+
+The game test requires Linux x86-64, Python 3, GNU `timeout`, the test server and RosaServer shared library. The checked Ubuntu CI installs `cmake`, `build-essential`, `liblz4-dev`, `libssl-dev`, `libsqlite3-dev`, and `libopus-dev` before building. Install equivalent packages for your distribution and inspect loader errors for additional dependencies of your chosen server build.
+
+For Unix Makefiles and other single-configuration generators, set `CMAKE_BUILD_TYPE=Release` during configuration. `--config Release` alone does not select Release compiler flags. The checked GitHub workflows omit `CMAKE_BUILD_TYPE`; their step labels do not establish optimized Release output. For a multi-configuration generator, choose Release at build time instead.
+
+The test validates the supplied fixtures and libraries. It does not verify another server executable's offsets, live client interoperability, or artifact identity. Record the source revision, binary hashes, and build configuration for a release; see [Versions and compatibility](Versions-and-compatibility).

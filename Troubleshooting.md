@@ -48,3 +48,7 @@ Also check the index. Item indexes stop at `255`, and vehicle indexes stop at `1
 Check that the input is a complete ZIP byte string. Do not pass a file path to `extractZip`. Read the file data first.
 
 The thrown error includes the miniz error text. Keep that text when you report the problem.
+
+## A build says Release but uses unexpected flags
+
+For Unix Makefiles, configure with `-DCMAKE_BUILD_TYPE=Release`; `--config Release` alone is insufficient. See [Building and testing](Building-and-testing).
